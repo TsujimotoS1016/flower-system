@@ -1078,7 +1078,7 @@ export default {
   <div class="app-container">
     <div v-if="!user" style="display:flex; align-items:center; justify-content:center; width:100%; height:100vh; background:var(--bg-color);">
         <div class="card" style="width: 100%; max-width: 400px;">
-            <h1 style="text-align:center; margin-bottom:2rem;">BentoBox</h1>
+            <h1 style="text-align:center; margin-bottom:2rem;">在庫管理システム</h1>
             <div class="form-group">
                 <label>メールアドレス</label>
                 <input type="email" v-model="authEmail" placeholder="you@example.com">
@@ -1103,7 +1103,7 @@ export default {
 
         <!-- Sidebar / Navigation -->
         <nav class="sidebar">
-            <div class="logo">BentoBox</div>
+            <div class="logo">在庫管理システム</div>
             <ul class="nav-links">
                 <li v-if="ingredients.length === 0" :class="{ active: currentTab === 'guide' }" @click="currentTab = 'guide'">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
@@ -1189,7 +1189,7 @@ export default {
             <div v-if="currentTab === 'guide'" class="tab-pane">
                 <header>
                     <h1>はじめての方へ</h1>
-                    <p>BentoBoxをご利用いただきありがとうございます！以下のステップでお弁当システムを設定しましょう。</p>
+                    <p>在庫管理システムをご利用いただきありがとうございます！以下のステップでお弁当システムを設定しましょう。</p>
                 </header>
 
                 <div class="card" style="margin-bottom: 2rem;">
@@ -1222,21 +1222,18 @@ export default {
                     <p>冷蔵庫にある材料と、それぞれの目安グラムを登録します。</p>
                 </header>
 
-                <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-                    <label style="display:flex; align-items:center; gap:0.25rem; font-size:0.9rem; font-weight:600; color:var(--primary); white-space: nowrap; cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+                    <button v-if="!showAddIngredientForm" class="btn btn-primary" @click="openAddIngredientForm">+ 新しい材料を登録</button>
+                    <div v-else></div>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:500; color:var(--text-muted); white-space: nowrap; cursor: pointer;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
                         並び順:
-                        <select v-model="sortOrder" style="padding: 0.2rem; border:none; background:transparent; color: var(--primary); font-weight: 600; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none;">
+                        <select v-model="sortOrder" style="padding: 8px; border:none; background:transparent; color: var(--text-main); font-weight: 500; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; width: auto;">
                             <option value="added">追加した順（手動並べ替え）</option>
                             <option value="alphabetical">あいうえお順</option>
                         </select>
                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:-4px;"><polyline points="6 9 12 15 18 9"></polyline></svg>
                     </label>
-                </div>
-
-                <div v-if="!showAddIngredientForm" class="card add-card" style="margin-bottom: 1.5rem; min-height: 60px; flex-direction: row; gap: 0.5rem; padding: 0.5rem;" @click="openAddIngredientForm">
-                    <div class="add-card-icon" style="font-size: 2rem; margin-bottom: 0; font-weight: 400;">+</div>
-                    <div class="add-card-text" style="font-size: 1rem;">新しい材料を登録</div>
                 </div>
                 <!-- Ingredient List -->
                 <div class="card" style="padding: 0; overflow-x: auto;">
@@ -1294,19 +1291,14 @@ export default {
                                     </div>
                                 </td>
                                 <td>
-                                    <div style="display:flex; gap: 0.5rem;">
-
-                                        <button class="btn" style="padding: 0.25rem 0.5rem; background: var(--surface); color: var(--text);" @click="editIngredient(ing)">編集</button>
-                                        <button class="btn btn-danger" style="padding: 0.25rem 0.5rem;" @click="removeIngredient(ing.id)">削除</button>
+                                    <div style="display:flex; gap: 8px;">
+                                        <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" @click="editIngredient(ing)">編集</button>
+                                        <button class="btn btn-danger" style="padding: 8px 16px; font-size: 0.85rem;" @click="removeIngredient(ing.id)">削除</button>
                                     </div>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
-                </div>
-                <div v-if="!showAddIngredientForm" class="card add-card" style="margin-top: 1.5rem; margin-bottom: 0; min-height: 100px;" @click="openAddIngredientForm">
-                    <div class="add-card-icon">+</div>
-                    <div class="add-card-text">新しい材料を登録</div>
                 </div>
 <!-- Add New Ingredient -->
                 <div class="card" v-if="showAddIngredientForm">
@@ -1347,7 +1339,7 @@ export default {
                         </div>
 
                         <!-- パック・袋買い設定 -->
-                        <div class="form-group" style="background: #f9fafb; padding: 0.5rem 1rem; border-radius: 8px; flex: 1; min-width: 250px;">
+                        <div class="form-group" style="background: var(--surface); padding: 8px 16px; border-radius: 8px; flex: 1; min-width: 250px; border: 1px solid var(--border);">
                             <label style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
                                 <input type="checkbox" v-model="newIngredient.hasPackage" style="width: auto;">
                                 <span>袋やパックでまとめ買いする</span>
@@ -1398,11 +1390,13 @@ export default {
                 </header>
 
 
-                <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-                    <label style="display:flex; align-items:center; gap:0.25rem; font-size:0.9rem; font-weight:600; color:var(--primary); white-space: nowrap; cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+                    <button v-if="!showAddRecipeForm" class="btn btn-primary" @click="openAddRecipeForm">+ 新しいおかずを作成</button>
+                    <div v-else></div>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:500; color:var(--text-muted); white-space: nowrap; cursor: pointer;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
                         並び順:
-                        <select v-model="sortOrder" style="padding: 0.2rem; border:none; background:transparent; color: var(--primary); font-weight: 600; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none;">
+                        <select v-model="sortOrder" style="padding: 8px; border:none; background:transparent; color: var(--text-main); font-weight: 500; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; width: auto;">
                             <option value="added">追加した順</option>
                             <option value="alphabetical">あいうえお順</option>
                         </select>
@@ -1410,26 +1404,22 @@ export default {
                     </label>
                 </div>
                 <!-- Existing Recipes -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
                     <div class="card" v-for="recipe in sortedRecipes" :key="recipe.id" style="margin-bottom: 0;">
-                        <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                        <div style="display:flex; justify-content:space-between; align-items: center; margin-bottom: 16px; gap: 8px;">
                             <h3>{{ recipe.name }}</h3>
-                            <div style="display:flex; gap: 0.5rem;">
-                                <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.85rem; background: var(--surface); color: var(--text);" @click="editRecipe(recipe)">編集</button>
-                                <button class="btn btn-danger" style="padding: 0.25rem 0.75rem;" @click="removeRecipe(recipe.id)">削除</button>
+                            <div style="display:flex; gap: 8px;">
+                                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" @click="editRecipe(recipe)">編集</button>
+                                <button class="btn btn-danger" style="padding: 8px 16px; font-size: 0.85rem;" @click="removeRecipe(recipe.id)">削除</button>
                             </div>
                         </div>
-                        <div v-if="recipe.memo" style="margin-bottom: 1rem; padding: 0.75rem; background: #f9fafb; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); white-space: pre-wrap;">{{ recipe.memo }}</div>
+                        <div v-if="recipe.memo" style="margin-bottom: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); white-space: pre-wrap;">{{ recipe.memo }}</div>
                         <ul style="list-style:none;">
-                            <li v-for="(item, idx) in recipe.items" :key="idx" style="padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; display:flex; justify-content:space-between;">
+                            <li v-for="(item, idx) in recipe.items" :key="idx" style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; display:flex; justify-content:space-between;">
                                 <span>{{ getIngName(item.ingredientId) }}</span>
                                 <strong>{{ item.amount }} {{ getIngById(item.ingredientId)?.unit }}</strong>
                             </li>
                         </ul>
-                    </div>
-                    <div v-if="!showAddRecipeForm" class="card add-card" style="margin-bottom: 0;" @click="openAddRecipeForm">
-                        <div class="add-card-icon">+</div>
-                        <div class="add-card-text">新しいおかずを作成</div>
                     </div>
                 </div>
                 <div class="card" v-if="showAddRecipeForm" style="margin-top: 1.5rem;">
@@ -1453,7 +1443,7 @@ export default {
                     
                     <div style="margin-top: 1.5rem;">
                         
-                    <div class="form-group" style="margin-bottom: 1.5rem; display: flex; flex-wrap: wrap; gap: 1.5rem; background: #f0fdf4; padding: 1rem; border-radius: 8px;">
+                    <div class="form-group" style="margin-bottom: 24px; display: flex; flex-wrap: wrap; gap: 24px; background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 8px;">
                         <div style="display: flex; align-items: center; gap: 1rem;">
                             <label style="margin: 0; font-weight: 600; white-space: nowrap;">このレシピは何人前ですか？</label>
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
@@ -1461,7 +1451,7 @@ export default {
                                 <span style="font-weight: 600;">人前</span>
                             </div>
                         </div>
-                        <div style="display: flex; align-items: center; gap: 1rem; border-left: 2px solid #dcfce7; padding-left: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 16px; border-left: 1px solid var(--border); padding-left: 24px;">
                             <label style="margin: 0; font-weight: 600; white-space: nowrap;" title="卵焼き(18切れ)のように、特定単位でしか作れない場合はその数を指定してください">作成ロット単位 (倍数):</label>
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
                                 <input type="number" v-model.number="newRecipe.batchMultiple" min="1" step="1" style="width: 80px; text-align: right; font-size: 1.1rem; padding: 0.4rem;">
@@ -1472,7 +1462,7 @@ export default {
                     
                     <label style="font-weight: 600; display:block; margin-bottom: 0.5rem;">{{ newRecipe.servings || 1 }}人前の材料構成</label>
 
-                        <div class="flex-row" style="background:#f9fafb; padding:1rem; border-radius:12px;">
+                        <div class="flex-row" style="background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 8px;">
                             <div class="form-group" style="flex: 2; margin-bottom:0;">
                                 <SearchableSelect 
                                     v-model="newRecipeItem.ingredientId" 
@@ -1528,11 +1518,13 @@ export default {
                 </header>
 
 
-                <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
-                    <label style="display:flex; align-items:center; gap:0.25rem; font-size:0.9rem; font-weight:600; color:var(--primary); white-space: nowrap; cursor: pointer;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
+                    <button v-if="!showAddMenuForm" class="btn btn-primary" @click="openAddMenuForm">+ 新しいメニューを作成</button>
+                    <div v-else></div>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:500; color:var(--text-muted); white-space: nowrap; cursor: pointer;">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"></path><path d="M7 12h10"></path><path d="M10 18h4"></path></svg>
                         並び順:
-                        <select v-model="sortOrder" style="padding: 0.2rem; border:none; background:transparent; color: var(--primary); font-weight: 600; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none;">
+                        <select v-model="sortOrder" style="padding: 8px; border:none; background:transparent; color: var(--text-main); font-weight: 500; cursor: pointer; outline: none; -webkit-appearance: none; appearance: none; width: auto;">
                             <option value="added">追加した順</option>
                             <option value="alphabetical">あいうえお順</option>
                         </select>
@@ -1540,27 +1532,22 @@ export default {
                     </label>
                 </div>
                 <!-- Existing Menus -->
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
                     <div class="card" v-for="menu in sortedMenus" :key="menu.id" style="margin-bottom: 0;">
-                        <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                        <div style="display:flex; justify-content:space-between; align-items: center; margin-bottom: 16px; gap: 8px;">
                             <h3>{{ menu.name }}</h3>
-                            <div style="display:flex; gap: 0.5rem;">
-                                <button class="btn" style="padding: 0.25rem 0.5rem; font-size: 0.85rem; background: var(--surface); color: var(--text);" @click="editMenu(menu)">編集</button>
-                                <button class="btn btn-danger" style="padding: 0.25rem 0.75rem;" @click="removeMenu(menu.id)">削除</button>
+                            <div style="display:flex; gap: 8px;">
+                                <button class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;" @click="editMenu(menu)">編集</button>
+                                <button class="btn btn-danger" style="padding: 8px 16px; font-size: 0.85rem;" @click="removeMenu(menu.id)">削除</button>
                             </div>
                         </div>
-                        <div v-if="menu.memo" style="margin-bottom: 1rem; padding: 0.75rem; background: #f9fafb; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); white-space: pre-wrap;">{{ menu.memo }}</div>
+                        <div v-if="menu.memo" style="margin-bottom: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); white-space: pre-wrap;">{{ menu.memo }}</div>
                         <ul style="list-style:none;">
-                            <li v-for="(item, idx) in menu.items" :key="idx" style="padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; display:flex; justify-content:space-between;">
+                            <li v-for="(item, idx) in menu.items" :key="idx" style="padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; display:flex; justify-content:space-between;">
                                 <span>{{ getRecipeName(item.recipeId) }}</span>
                                 <strong>{{ item.amount }} 人前分</strong>
                             </li>
                         </ul>
-                    </div>
-
-                    <div v-if="!showAddMenuForm" class="card add-card" style="margin-bottom: 0;" @click="openAddMenuForm">
-                        <div class="add-card-icon">+</div>
-                        <div class="add-card-text">新しいメニューを作成</div>
                     </div>
                 </div>
                 
@@ -1586,7 +1573,7 @@ export default {
                     
                     <div style="margin-top: 1.5rem;">
                         <label style="font-weight: 600; display:block; margin-bottom: 0.5rem;">入れるおかず</label>
-                        <div class="flex-row" style="background:#f9fafb; padding:1rem; border-radius:12px;">
+                        <div class="flex-row" style="background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 8px;">
                             <div class="form-group" style="flex: 2; margin-bottom:0;">
                                 <SearchableSelect 
                                     v-model="newMenuItem.recipeId" 
@@ -1657,66 +1644,66 @@ export default {
                         <h3 style="margin: 0; margin-right: 1rem;">配達先別 個数表</h3>
                         <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: nowrap;">
                             <label style="font-weight: bold; margin-bottom: 0; white-space: nowrap;">日付:</label>
-                            <input type="date" v-model="bentoDestinations.date" style="padding: 0.25rem 0.5rem; font-size: 1rem; border: none; border-bottom: 2px solid #333; border-radius: 0; background: transparent; outline: none;">
+                            <input type="date" v-model="bentoDestinations.date" style="padding: 8px; font-size: 1rem; border: none; border-bottom: 2px solid var(--border); border-radius: 0; background: transparent; outline: none; color: var(--text-main); width: auto;">
                         </div>
-                        <button class="btn btn-secondary no-print" style="margin-left: auto; padding: 0.4rem 0.8rem; font-size: 0.95rem; background: var(--primary); color: white; border: none; border-radius: 4px;" @click="showMonthlySummaryModal = true">
+                        <button class="btn btn-secondary no-print" style="margin-left: auto;" @click="showMonthlySummaryModal = true">
                             月間集計表を開く
                         </button>
                     </div>
                     
-                    <table class="tally-table" style="width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; border: 2px solid #333; margin-bottom: 1rem;">
+                    <table class="tally-table" style="width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; border: 2px solid var(--border); margin-bottom: 16px;">
                         <tbody>
-                            <tr style="background: #f8fafc;">
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">No, 1</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">No, 2</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">No, 3</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">No, 4</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">No, 5</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">No, 6</th>
+                            <tr style="background: var(--surface);">
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">No, 1</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">No, 2</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">No, 3</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">No, 4</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">No, 5</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">No, 6</th>
                             </tr>
                             <tr>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.no1" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.no2" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.no3" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.no4" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.no5" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.no6" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.no1" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.no2" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.no3" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.no4" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.no5" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.no6" class="tally-input"></td>
                             </tr>
-                            <tr style="background: #f8fafc;">
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">本社</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">計</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">E</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">W</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">臨時</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">計</th>
+                            <tr style="background: var(--surface);">
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">本社</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">計</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">E</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">W</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">臨時</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">計</th>
                             </tr>
                             <tr>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.honsha" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.5rem; font-size: 1.5rem; font-weight: bold; position: relative;">
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.honsha" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px; font-size: 1.5rem; font-weight: bold; position: relative;">
                                     <div class="circled-number">{{ bentoSubtotal1 || '' }}</div>
                                 </td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.e" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.w" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.rinji" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.5rem; font-size: 1.5rem; font-weight: bold; position: relative;">
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.e" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.w" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.rinji" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px; font-size: 1.5rem; font-weight: bold; position: relative;">
                                     <div class="circled-number">{{ bentoSubtotal2 || '' }}</div>
                                 </td>
                             </tr>
-                            <tr style="background: #f8fafc;">
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500; font-size: 0.9rem;">ファミリア</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">はじめ</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">貴志川</th>
-                                <th style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">計</th>
-                                <th colspan="2" style="border: 1px solid #333; padding: 0.5rem; font-weight: 500;">合計</th>
+                            <tr style="background: var(--surface);">
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500; font-size: 0.9rem;">ファミリア</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">はじめ</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">貴志川</th>
+                                <th style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">計</th>
+                                <th colspan="2" style="border: 1px solid var(--border); padding: 8px; font-weight: 500;">合計</th>
                             </tr>
                             <tr>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.familia" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.hajime" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.25rem;"><input type="number" v-model.number="bentoDestinations.kishigawa" class="tally-input"></td>
-                                <td style="border: 1px solid #333; padding: 0.5rem; font-size: 1.5rem; font-weight: bold; position: relative;">
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.familia" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.hajime" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px;"><input type="number" v-model.number="bentoDestinations.kishigawa" class="tally-input"></td>
+                                <td style="border: 1px solid var(--border); padding: 8px; font-size: 1.5rem; font-weight: bold; position: relative;">
                                     <div class="circled-number">{{ bentoSubtotal3 || '' }}</div>
                                 </td>
-                                <td colspan="2" style="border: 1px solid #333; padding: 0.5rem; font-size: 1.8rem; font-weight: bold; position: relative;">
+                                <td colspan="2" style="border: 1px solid var(--border); padding: 8px; font-size: 1.8rem; font-weight: bold; position: relative;">
                                     <div class="circled-number" style="min-width: 4rem;">{{ bentoGrandTotal || '' }}</div>
                                 </td>
                             </tr>
@@ -1728,7 +1715,7 @@ export default {
                     <h3>今日の製造と実績入力</h3>
                     <p class="no-print" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">今日作る予定のメニューを入力し、調理後に実際の使用量を入力して在庫を減らします。</p>
                     
-                    <div class="no-print" style="margin-bottom: 1.5rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div class="no-print" style="margin-bottom: 24px; background: var(--surface); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
                         <div v-for="(plan, idx) in dailyPlanToday" :key="'today-'+plan.id" class="flex-row" style="margin-bottom: 0.5rem; align-items:center;">
                             <div class="form-group" style="flex: 2; margin-bottom:0;">
                                 <select v-model="plan.menuId">
@@ -1744,20 +1731,20 @@ export default {
                             </div>
                             <button class="btn btn-danger" style="padding: 0.5rem 0.75rem;" @click="removeDailyPlanTodayItem(idx)">✕</button>
                         </div>
-                        <button class="btn" style="background: white; border: 1px solid var(--border); width: 100%; color: var(--text);" @click="addDailyPlanTodayItem">＋ 今日の製造メニューを追加</button>
+                        <button class="btn btn-secondary" style="width: 100%;" @click="addDailyPlanTodayItem">＋ 今日の製造メニューを追加</button>
                     </div>
 
                     <div v-if="todayExpectedIngredientsByMenu.length > 0">
                         <div class="print-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                            <div v-for="(grp, index) in todayExpectedIngredientsByMenu" :key="grp.id" :class="{'page-break': index > 0 && index % 2 === 0}" style="border: 1px solid #eee; padding: 1rem; border-radius: 8px;">
-                                <h4 style="color: var(--primary-dark); margin-bottom: 0.5rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">{{ grp.menu.name }} <span style="font-size: 0.9rem; font-weight: normal; color: var(--muted);">({{ grp.portions }} 人前分)</span></h4>
-                                <div v-for="(recGrp, rIdx) in grp.recipes" :key="rIdx" class="print-recipe-group" style="margin-bottom: 1rem;">
-                                    <div class="print-recipe-title" style="font-weight: 600; font-size: 0.95rem; background: #f8fafc; padding: 0.25rem 0.5rem; border-left: 3px solid var(--primary); margin-bottom: 0.5rem; color: var(--text); display: flex; justify-content: space-between;">
+                            <div v-for="(grp, index) in todayExpectedIngredientsByMenu" :key="grp.id" :class="{'page-break': index > 0 && index % 2 === 0}" style="border: 1px solid var(--border); padding: 16px; border-radius: 8px;">
+                                <h4 style="color: var(--primary-dark); margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">{{ grp.menu.name }} <span style="font-size: 0.9rem; font-weight: normal; color: var(--muted);">({{ grp.portions }} 人前分)</span></h4>
+                                <div v-for="(recGrp, rIdx) in grp.recipes" :key="rIdx" class="print-recipe-group" style="margin-bottom: 16px;">
+                                    <div class="print-recipe-title" style="font-weight: 600; font-size: 0.95rem; background: var(--surface); padding: 8px; border-left: 3px solid var(--border-strong); margin-bottom: 8px; color: var(--text); display: flex; justify-content: space-between;">
                                         <span>{{ recGrp.recipe.name }}</span>
                                         <span style="font-size: 0.85rem; color: var(--primary-dark);">{{ recGrp.recipeAmount }} 人前</span>
                                     </div>
-                                    <ul class="print-ingredient-list" style="list-style: none; padding: 0 0 0 0.5rem; margin: 0; display: flex; flex-direction: column; gap: 0.25rem;">
-                                        <li v-for="item in recGrp.ingredients" :key="item.id" style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.25rem;">
+                                    <ul class="print-ingredient-list" style="list-style: none; padding: 0 0 0 8px; margin: 0; display: flex; flex-direction: column; gap: 8px;">
+                                        <li v-for="item in recGrp.ingredients" :key="item.id" style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 8px;">
                                             <span style="font-weight: 600;">{{ item.name }}</span>
                                             <span style="color: var(--text);">{{ formatAmount(item.required, item.unit, item.gPerUnit) }}</span>
                                         </li>
@@ -1777,7 +1764,7 @@ export default {
                     <h3>明日の仕込み（おかずごと）</h3>
                     <p class="no-print" style="font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem;">明日仕込む予定のおかず（レシピ）と人数を入力すると、必要な材料が計算されます。</p>
                     
-                    <div class="no-print" style="margin-bottom: 1.5rem; background: #f8fafc; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <div class="no-print" style="margin-bottom: 24px; background: var(--surface); padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
                         <div v-for="(plan, idx) in dailyPlanTomorrow" :key="'tom-'+plan.id" class="flex-row" style="margin-bottom: 0.5rem; align-items:center;">
                             <div class="form-group" style="flex: 2; margin-bottom:0;">
                                 <select v-model="plan.recipeId">
@@ -1793,15 +1780,15 @@ export default {
                             </div>
                             <button class="btn btn-danger" style="padding: 0.5rem 0.75rem;" @click="removeDailyPlanTomorrowItem(idx)">✕</button>
                         </div>
-                        <button class="btn" style="background: white; border: 1px solid var(--border); width: 100%; color: var(--text);" @click="addDailyPlanTomorrowItem">＋ 明日仕込むおかずを追加</button>
+                        <button class="btn btn-secondary" style="width: 100%;" @click="addDailyPlanTomorrowItem">＋ 明日仕込むおかずを追加</button>
                     </div>
 
                     <div v-if="tomorrowPrepRecipes.length > 0">
                         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
-                            <div v-for="grp in tomorrowPrepRecipes" :key="grp.recipe.id" style="border: 1px solid #eee; padding: 1rem; border-radius: 8px;">
-                                <h4 style="color: var(--primary-dark); margin-bottom: 0.5rem; border-bottom: 1px solid #eee; padding-bottom: 0.5rem;">{{ grp.recipe.name }} <span style="font-size: 0.9rem; font-weight: normal; color: var(--muted);">({{ grp.portions }} 人前分)</span></h4>
-                                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.25rem;">
-                                    <li v-for="(amount, ingIdStr) in grp.ingredientsReq" :key="ingIdStr" style="display: flex; justify-content: space-between; border-bottom: 1px dashed #e2e8f0; padding-bottom: 0.25rem;">
+                            <div v-for="grp in tomorrowPrepRecipes" :key="grp.recipe.id" style="border: 1px solid var(--border); padding: 16px; border-radius: 8px;">
+                                <h4 style="color: var(--primary-dark); margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">{{ grp.recipe.name }} <span style="font-size: 0.9rem; font-weight: normal; color: var(--muted);">({{ grp.portions }} 人前分)</span></h4>
+                                <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+                                    <li v-for="(amount, ingIdStr) in grp.ingredientsReq" :key="ingIdStr" style="display: flex; justify-content: space-between; border-bottom: 1px dashed var(--border); padding-bottom: 8px;">
                                         <span style="font-weight: 600;">{{ getIngById(parseInt(ingIdStr))?.name }}</span>
                                         <span style="color: var(--text);">{{ formatAmount(amount, getIngById(parseInt(ingIdStr))?.unit, getIngById(parseInt(ingIdStr))?.gPerUnit) }}</span>
                                     </li>
@@ -1829,7 +1816,7 @@ export default {
                 <div class="card no-print">
                     <h3>1. 仕入れ予定の入力</h3>
                     <div style="margin-top: 1rem;">
-                        <div v-for="(plan, idx) in weeklyPlan" :key="plan.id" class="flex-row" style="background:#f9fafb; padding:0.75rem; border-radius:8px; margin-bottom: 0.5rem; align-items:center;">
+                        <div v-for="(plan, idx) in weeklyPlan" :key="plan.id" class="flex-row" style="background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: 8px; margin-bottom: 8px; align-items:center;">
                             <div class="form-group" style="flex: 2; margin-bottom:0;">
                                 <select v-model="plan.menuId">
                                     <option value="">メニューを選択...</option>
@@ -1853,7 +1840,7 @@ export default {
                         <h3 style="margin: 0;">2. お買い物リスト</h3>
                         <div style="display: flex; align-items: center; gap: 0.5rem;">
                             <label style="font-size: 0.9rem; font-weight: bold; color: var(--text-muted); white-space: nowrap;">並び替え:</label>
-                            <select v-model="shoppingSortOrder" style="padding: 0.25rem 0.5rem; font-size: 0.9rem; border-radius: 4px; border: 1px solid #ddd;">
+                            <select v-model="shoppingSortOrder" style="padding: 8px 16px; font-size: 0.9rem; border-radius: 8px; border: 1px solid var(--border); width: auto;">
                                 <option value="shortage">買うべきもの優先</option>
                                 <option value="custom">手動（在庫マスターの順番）</option>
                                 <option value="yomi">あいうえお順</option>
@@ -1874,7 +1861,7 @@ export default {
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr v-for="item in weeklyShoppingList" :key="item.id" :style="item.shortage > 0 ? 'background: #fff5f5;' : ''" :class="{ 'print-hide-row': item.shortage === 0 }">
+                                <tr v-for="item in weeklyShoppingList" :key="item.id" :style="item.shortage > 0 ? 'background: var(--danger-light);' : ''" :class="{ 'print-hide-row': item.shortage === 0 }">
                                     <td style="font-weight: 600;">{{ item.name }}</td>
                                     <td class="hide-for-shopping-print">{{ formatAmount(item.required, item.unit, item.gPerUnit) }}</td>
                                     <td class="hide-for-shopping-print">{{ formatAmount(item.stock, item.unit, item.gPerUnit) }}</td>
@@ -1981,21 +1968,21 @@ export default {
                         <div class="print-calendar-container" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
                             <div v-for="dest in ['ファミリア', 'はじめ', '貴志川', '合計']" :key="dest" style="min-width: 0;">
                                 <h4 style="text-align: center; margin-bottom: 0.5rem; font-size: 1.2rem;">{{ dest }}</h4>
-                                <table style="width: 100%; border-collapse: collapse; text-align: center; border: 2px solid #333; table-layout: fixed;">
+                                <table class="tally-table" style="width: 100%; border-collapse: collapse; text-align: center; border: 2px solid var(--border); table-layout: fixed;">
                                     <thead>
-                                        <tr style="background: #f8fafc;">
-                                            <th style="border: 1px solid #333; padding: 2px 0; font-size: 0.8rem;">月</th>
-                                            <th style="border: 1px solid #333; padding: 2px 0; font-size: 0.8rem;">火</th>
-                                            <th style="border: 1px solid #333; padding: 2px 0; font-size: 0.8rem;">水</th>
-                                            <th style="border: 1px solid #333; padding: 2px 0; font-size: 0.8rem;">木</th>
-                                            <th style="border: 1px solid #333; padding: 2px 0; font-size: 0.8rem;">金</th>
+                                        <tr style="background: var(--surface);">
+                                            <th style="border: 1px solid var(--border); padding: 8px 0; font-size: 0.8rem;">月</th>
+                                            <th style="border: 1px solid var(--border); padding: 8px 0; font-size: 0.8rem;">火</th>
+                                            <th style="border: 1px solid var(--border); padding: 8px 0; font-size: 0.8rem;">水</th>
+                                            <th style="border: 1px solid var(--border); padding: 8px 0; font-size: 0.8rem;">木</th>
+                                            <th style="border: 1px solid var(--border); padding: 8px 0; font-size: 0.8rem;">金</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr v-for="(week, wIdx) in calendarWeeks" :key="wIdx">
-                                            <td class="calendar-cell" v-for="d in 5" :key="d" style="border: 1px solid #333; height: 50px; vertical-align: top; padding: 2px;">
+                                            <td class="calendar-cell" v-for="d in 5" :key="d" style="border: 1px solid var(--border); height: 50px; vertical-align: top; padding: 2px;">
                                                 <template v-if="week[d-1] && week[d-1].isCurrentMonth">
-                                                    <div style="text-align: left; font-size: 0.7rem; color: #333; line-height: 1;">{{ week[d-1].dateNum }}</div>
+                                                    <div style="text-align: left; font-size: 0.7rem; color: var(--text-muted); line-height: 1;">{{ week[d-1].dateNum }}</div>
                                                     <div style="margin-top: 2px; text-align: center; height: 100%; display: flex; align-items: center; justify-content: center;">
                                                         <template v-if="dest === '合計'">
                                                             <div class="calendar-input" style="width: 100%; min-width: 0; height: 30px; line-height: 30px; text-align: center; font-size: 1.2rem; font-weight: bold; border: none; background: transparent; color: var(--primary);">

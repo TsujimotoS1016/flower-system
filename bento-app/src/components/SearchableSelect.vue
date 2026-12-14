@@ -120,16 +120,18 @@ onUnmounted(() => {
 
 .search-input {
     width: 100%;
-    padding: 0.5rem;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    font-size: 1rem;
+    padding: 8px 16px;
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    font-size: 0.95rem;
     box-sizing: border-box;
+    background: #ffffff;
+    color: var(--text-main, #18181b);
 }
 .search-input:focus {
     outline: none;
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    border-color: var(--border-strong, #d4d4d8);
+    box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.12);
 }
 
 .dropdown-list {
@@ -139,31 +141,31 @@ onUnmounted(() => {
     right: 0;
     max-height: 200px;
     overflow-y: auto;
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 4px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: #ffffff;
+    border: 1px solid var(--border, #e4e4e7);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     z-index: 1000;
-    margin-top: 4px;
+    margin-top: 8px;
 }
 
 .dropdown-item {
-    padding: 0.5rem 1rem;
+    padding: 8px 16px;
     cursor: pointer;
-    transition: background 0.2s;
-    color: #1f2937;
+    transition: background 0.15s;
+    color: var(--text-main, #18181b);
 }
 
 .dropdown-item:hover {
-    background: #d1fae5;
-    color: #059669;
+    background: var(--surface, #f4f4f5);
+    color: var(--text-main, #18181b);
 }
 
 .dropdown-item.empty {
-    color: #6b7280;
+    color: var(--text-muted, #a1a1aa);
     cursor: default;
 }
 .dropdown-item.empty:hover {
-    background: white;
+    background: transparent;
 }
 </style>
