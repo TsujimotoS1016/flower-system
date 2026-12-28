@@ -1985,7 +1985,7 @@ export default {
                                                     <div style="text-align: left; font-size: 0.7rem; color: var(--text-muted); line-height: 1;">{{ week[d-1].dateNum }}</div>
                                                     <div style="margin-top: 2px; text-align: center; height: 100%; display: flex; align-items: center; justify-content: center;">
                                                         <template v-if="dest === '合計'">
-                                                            <div class="calendar-input" style="width: 100%; min-width: 0; height: 30px; line-height: 30px; text-align: center; font-size: 1.2rem; font-weight: bold; border: none; background: transparent; color: var(--primary);">
+                                                            <div class="calendar-input" style="width: 100%; min-width: 0; height: 30px; line-height: 30px; text-align: center; font-size: 1.2rem; font-weight: bold; border: none; background: transparent; color: var(--success);">
                                                                 {{ 
                                                                     ((calendarData[calendarYear + '-' + (calendarMonth+1) + '-' + week[d-1].dateNum + '-ファミリア'] || 0) + 
                                                                     (calendarData[calendarYear + '-' + (calendarMonth+1) + '-' + week[d-1].dateNum + '-はじめ'] || 0) + 
