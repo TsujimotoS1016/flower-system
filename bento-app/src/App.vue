@@ -1967,7 +1967,7 @@ export default {
                     <div v-for="copy in 2" :key="copy" :class="{ 'print-only': copy === 2 }" :style="{ marginBottom: copy === 1 ? '2rem' : '0' }">
                         <div class="print-calendar-container" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem;">
                             <div v-for="dest in ['ファミリア', 'はじめ', '貴志川', '合計']" :key="dest" style="min-width: 0;">
-                                <h4 style="text-align: center; margin-bottom: 0.5rem; font-size: 1.2rem;">{{ dest }}</h4>
+                                <h4 :class="{ 'calendar-total-title': dest === '合計' }" style="text-align: center; margin-bottom: 0.5rem; font-size: 1.2rem;">{{ dest }}</h4>
                                 <table class="tally-table" style="width: 100%; border-collapse: collapse; text-align: center; border: 2px solid var(--border); table-layout: fixed;">
                                     <thead>
                                         <tr style="background: var(--surface);">
@@ -1985,7 +1985,7 @@ export default {
                                                     <div style="text-align: left; font-size: 0.7rem; color: var(--text-muted); line-height: 1;">{{ week[d-1].dateNum }}</div>
                                                     <div style="margin-top: 2px; text-align: center; height: 100%; display: flex; align-items: center; justify-content: center;">
                                                         <template v-if="dest === '合計'">
-                                                            <div class="calendar-input" style="width: 100%; min-width: 0; height: 30px; line-height: 30px; text-align: center; font-size: 1.2rem; font-weight: bold; border: none; background: transparent; color: var(--success);">
+                                                            <div class="calendar-input calendar-total-value" style="width: 100%; min-width: 0; height: 30px; line-height: 30px; text-align: center; font-size: 1.2rem; font-weight: bold; border: none; background: transparent; color: var(--success);">
                                                                 {{ 
                                                                     ((calendarData[calendarYear + '-' + (calendarMonth+1) + '-' + week[d-1].dateNum + '-ファミリア'] || 0) + 
                                                                     (calendarData[calendarYear + '-' + (calendarMonth+1) + '-' + week[d-1].dateNum + '-はじめ'] || 0) + 

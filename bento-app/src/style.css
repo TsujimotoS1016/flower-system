@@ -794,6 +794,13 @@ textarea:focus {
         font-weight: bold !important;
     }
 
+    .calendar-total-title,
+    .calendar-total-value {
+        color: #16a34a !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
     body,
     .app-container,
     .main-content {
